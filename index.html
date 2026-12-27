@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для дебя — ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="grain"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <main class="container">
+    <!-- Главный экран -->
+    <header class="hero reveal">
+      <div class="badge">2027 • только для тебя</div>
+      <h1>С Новым годом,<br><em>Матвей</em></h1>
+      <p class="hero-sub">Даже если между нами километры — эта ночь всё равно наша.</p>
+
+      <div class="countdown" id="countdown">
+        <div class="time-item"><span id="days">00</span><small>дней</small></div>
+        <div class="time-sep">:</div>
+        <div class="time-item"><span id="hours">00</span><small>часов</small></div>
+        <div class="time-sep">:</div>
+        <div class="time-item"><span id="minutes">00</span><small>минут</small></div>
+        <div class="time-sep">:</div>
+        <div class="time-item"><span id="seconds">00</span><small>секунд</small></div>
+      </div>
+      <p class="countdown-label" id="countdown-label">до 00:00</p>
+    </header>
+
+    <!-- Треки -->
+    <section class="block reveal">
+      <div class="section-head">
+        <span class="eyebrow">soundtrack</span>
+        <h2>Под этот вайб</h2>
+      </div>
+      <div class="tracks-row" id="tracks-list"></div>
+    </section>
+
+    <!-- Polaroid -->
+    <section class="block reveal">
+      <div class="section-head">
+        <span class="eyebrow">frames</span>
+        <h2>Наши моменты</h2>
+      </div>
+      <div class="polaroid-grid">
+        <figure class="polaroid p-1">
+          <img src="images/photo1.jpeg" alt="Наш момент 1">
+          <figcaption>рядом, даже далеко</figcaption>
+        </figure>
+        <figure class="polaroid p-2">
+          <img src="images/photo2.jpeg" alt="Наш момент 2">
+          <figcaption>текст</figcaption>
+        </figure>
+        <figure class="polaroid p-3">
+          <img src="images/photo3.jpeg" alt="Наш момент 3">
+          <figcaption>текст</figcaption>
+        </figure>
+        <figure class="polaroid p-4">
+          <img src="images/photo4.jpeg" alt="Наш момент 4">
+          <figcaption>текст</figcaption>
+        </figure>
+        <figure class="polaroid p-5">
+          <img src="images/photo5.jpeg" alt="Наш момент 5">
+          <figcaption>текст</figcaption>
+        </figure>
+        <figure class="polaroid p-6">
+          <img src="images/photo6.jpeg" alt="Наш момент 6">
+          <figcaption>текст</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Приколюха 1: Скретч-билет (сотри слой!) -->
+    <section class="block reveal">
+      <div class="section-head">
+        <span class="eyebrow">surprise</span>
+        <h2>Сотри защитный слой</h2>
+        <p class="section-note">потри карточку мышкой или пальцем</p>
+      </div>
+      <div class="scratch-wrap">
+        <div class="scratch-under">
+          <span class="scratch-title">Главный приз ♡</span>
+          <p>Ты будешь для меня единственным в целом свете. И я буду для тебя одна в целом свете.</p>
+        </div>
+        <canvas id="scratch-canvas" width="380" height="170"></canvas>
+      </div>
+      <div class="center-mt">
+        <button class="pill-btn" id="reset-scratch-btn">Стереть заново</button>
+      </div>
+    </section>
+
+    <!-- Конверт с записками -->
+    <section class="block reveal">
+      <div class="section-head">
+        <span class="eyebrow">letter</span>
+        <h2>Внутри конверта</h2>
+        <p class="section-note">нажми на конверт</p>
+      </div>
+
+      <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+          <div class="flap"></div>
+          <div class="pocket"></div>
+          <div class="letter">
+            <div class="letter-content" id="letter-content"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="letter-controls">
+        <button class="pill-btn" id="prev-note-btn">←</button>
+        <span id="note-counter">1 / 3</span>
+        <button class="pill-btn" id="next-note-btn">→</button>
+      </div>
+    </section>
+
+    <!-- Приколюха 2: Мини-тест -->
+    <section class="block reveal">
+      <div class="section-head">
+        <span class="eyebrow">short test</span>
+        <h2>Проверка на лучшего парня</h2>
+      </div>
+      <div class="panel quiz-panel">
+        <p class="quiz-q" id="quiz-question"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+        <p class="quiz-result" id="quiz-result"></p>
+        <button class="pill-btn" id="quiz-restart" style="display:none;">Пройти ещё раз</button>
+      </div>
+    </section>
+
+    <!-- Открой, когда... -->
+    <section class="block reveal">
+      <div class="section-head">
+        <span class="eyebrow"> memoirs</span>
+        <h2>Открой, когда…</h2>
+      </div>
+      <div class="open-when-grid" id="open-when-grid"></div>
+      <div class="open-when-viewer" id="open-when-viewer">
+        Выбери момент выше.
+      </div>
+    </section>
+
+    <!-- Баночка из тёплых мелочей -->
+    <section class="block reveal">
+      <div class="section-head">
+        <span class="eyebrow">warm little things</span>
+        <h2>Баночка из тёплых мелочей</h2>
+        <p class="section-note">тяни записку по одной — прогресс сохраняется сам</p>
+      </div>
+
+      <div class="panel jar-panel">
+        <div class="jar-top">
+          <div class="jar-stats">
+            <span>Открыто: <strong id="jar-opened-count">0</strong> / 100</span>
+            <span class="jar-tag" id="jar-note-tag">уют</span>
+          </div>
+          <div class="jar-filters" id="jar-filters">
+            <button class="filter-btn active" data-tag="all">Все</button>
+            <button class="filter-btn" data-tag="уют">Уют</button>
+            <button class="filter-btn" data-tag="расстояние">Расстояние</button>
+            <button class="filter-btn" data-tag="смех">Смех</button>
+          </div>
+        </div>
+
+        <div class="jar-stage">
+          <div class="jar-visual" aria-hidden="true">
+            <div class="jar-lid"></div>
+            <div class="jar-glass">
+              <div class="jar-fill" id="jar-fill"></div>
+              <span class="jar-label">100</span>
+            </div>
+          </div>
+
+          <div class="jar-card">
+            <span class="jar-num" id="jar-note-num">Записка #001</span>
+            <p class="jar-text" id="jar-note-text">Нажми «Достать записку», чтобы открыть первую тёплую мелочь.</p>
+          </div>
+        </div>
+
+        <div class="jar-actions">
+          <button class="primary-btn" id="jar-draw-btn">Достать записку</button>
+          <button class="pill-btn" id="jar-copy-btn">Скопировать</button>
+          <button class="pill-btn" id="jar-reset-btn">Сбросить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Купоны + Игра -->
+    <div class="split-grid reveal">
+      <section class="panel">
+        <span class="eyebrow">vouchers</span>
+        <h2>Твои желания</h2>
+        <div class="coupons-list" id="coupons-grid"></div>
+      </section>
+
+      <section class="panel">
+        <span class="eyebrow"> minigame</span>
+        <h2>Поймай 10 искр</h2>
+        <div class="game-hud">
+          <span>Счёт: <strong id="game-score">0</strong>/10</span>
+          <span><strong id="game-time">15</strong>с</span>
+          <span>Рекорд: <strong id="game-best">0</strong></span>
+        </div>
+        <div class="game-arena" id="game-arena">
+          <button class="primary-btn" id="start-game-btn">Старт</button>
+        </div>
+        <p class="game-secret" id="game-secret"></p>
+      </section>
+    </div>
+
+    <!-- Цитата -->
+    <section class="block quote-block reveal">
+      <p class="quote-text" id="reason-text">«Всё равно я рад, что мне довелось узнать, что такое любовь»</p>
+      <button class="pill-btn" id="reason-btn">Ещё одна причина</button>
+    </section>
+
+    <footer class="footer">
+      <span>сделано с любовью ♡·♡</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
